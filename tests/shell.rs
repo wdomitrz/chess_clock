@@ -262,6 +262,16 @@ fn the_shell_respects_platform_preferences() {
         page.contains("viewport-fit=cover"),
         "the panels run edge to edge on a phone with a notch"
     );
+    assert!(
+        page.contains("interactive-widget=resizes-content"),
+        "the setup form's numeric keyboard must shrink the screens — both are \
+         height: 100dvh — rather than cover the Start button"
+    );
+    assert!(
+        page.contains("height: 100dvh"),
+        "a screen's height must follow the visible viewport; a bare 100vh is \
+         the screen with the URL bar hidden and grows past what is visible"
+    );
 }
 
 /// Every rule in the stylesheet that sets a `display`, as `(selector, value)`.
